@@ -1,0 +1,40 @@
+# 项目基础元信息与核心运行依赖声明（根层级字段如 name、dependencies 也归属此区块）
+[project]
+name = "nutriagent-ai"
+version = "0.1.0"
+description = "A portfolio project for nutrition knowledge RAG and Agent engineering."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+
+dependencies = []
+
+# 按场景划分的依赖组（如开发、测试、检查工具组，不同于面向功能扩展的 optional-dependencies）
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.9",
+]
+
+# 打包构建系统声明：指定构建项目分发包所需的工具与后端接口
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# [tool.*] 下的 hatch 构建器配置 -> wheel 包目标 -> 指定源码包所在目录
+[tool.hatch.build.targets.wheel]
+packages = ["src/nutriagent"]
+
+# [tool.*] 下的 pytest 测试框架配置分区
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+# [tool.*] 下的 ruff 代码检查与格式化工具主配置分区
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = ["playground"]
+
+# [tool.ruff] 下的子分区 lint：配置启用哪些代码检查规则集
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
