@@ -6,7 +6,9 @@ description = "A portfolio project for nutrition knowledge RAG and Agent enginee
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 
-dependencies = []
+dependencies = [
+    "pydantic-settings>=2.7.0",
+]
 
 # 按场景划分的依赖组（如开发、测试、检查工具组，不同于面向功能扩展的 optional-dependencies）
 [dependency-groups]
